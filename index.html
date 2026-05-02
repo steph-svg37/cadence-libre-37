@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cadence Libre — Arrangements sur mesure pour ensembles à vent</title>
+  <meta name="description" content="Cadence Libre : arrangements de partitions sur mesure pour quatuors, orchestres à géométrie variable et ensembles d'élèves. Répertoire classique, pop, cinéma, jazz." />
+  <meta name="keywords" content="arrangements, orchestre à géométrie variable, école de musique, conservatoire, harmonie, quatuor à vent, quintette à vent, ensemble flexible, arrangement pédagogique, partitions sur mesure, ensembles à vent, arrangements vents, musique de chambre" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://www.cadencelibre.fr/" />
+  <meta property="og:title" content="Cadence Libre — Arrangements sur mesure pour ensembles à vent" />
+  <meta property="og:description" content="Cadence Libre : arrangements sur mesure pour harmonie, quatuor à vent, quintette, ensemble flexible et école de musique. Orchestre à géométrie variable, conservatoire, arrangement pédagogique." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ---- RESET & BASE ---- */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy: #1a2855;
+      --navy-mid: #162048;
+      --navy-light: #253a78;
+      --gold: #d4a843;
+      --gold-light: #e8c96a;
+      --gold-dark: #a8822a;
+      --cream: #f5f0e6;
+      --cream-dark: #ece6d8;
+      --bordeaux: #8b1a20;
+      --bordeaux-light: #a82028;
+      --white: #ffffff;
+      --text-dark: #1a2855;
+      --text-mid: #4a4e6a;
+      --text-light: #8890aa;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text-dark);
+      background: var(--cream);
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4 { font-family: 'Playfair Display', serif; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ---- UTILITY ---- */
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 14px 28px; border-radius: 4px;
+      font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 15px;
+      cursor: pointer; transition: all .25s ease; border: none;
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: var(--navy);
+      box-shadow: 0 4px 18px rgba(201,168,76,.35);
+    }
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(201,168,76,.5);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--cream);
+      border: 2px solid rgba(248,245,240,.4);
+    }
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+    .section-label {
+      display: inline-block;
+      font-size: 12px; font-weight: 600; letter-spacing: 2.5px;
+      text-transform: uppercase; color: var(--gold);
+      margin-bottom: 14px;
+    }
+    .section-title {
+      font-size: clamp(28px, 4vw, 44px);
+      line-height: 1.2;
+      color: var(--navy);
+    }
+    .section-title.light { color: var(--cream); }
+    .section-sub {
+      font-size: 17px; color: var(--text-mid);
+      line-height: 1.7; max-width: 640px;
+    }
+    .section-sub.light { color: rgba(248,245,240,.75); }
+
+    /* ---- NAVBAR ---- */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 18px 0;
+      transition: background .3s, box-shadow .3s;
+    }
+    nav.scrolled {
+      background: rgba(26,26,46,.96);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 2px 24px rgba(0,0,0,.35);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 24px;
+    }
+    .logo {
+      display: flex; align-items: center; gap: 12px;
+      text-decoration: none;
+    }
+    .logo-svg { height: 52px; width: auto; border-radius: 6px; }
+    .logo-wordmark {
+      display: flex; flex-direction: column; line-height: 1.05;
+      font-family: 'DM Sans', sans-serif; font-weight: 700;
+      letter-spacing: 2px; text-transform: uppercase;
+    }
+    .logo-cadence { color: var(--cream); font-size: 17px; }
+    .logo-libre { color: var(--gold); font-size: 17px; }
+    .nav-links {
+      display: flex; align-items: center; gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: rgba(248,245,240,.8); font-size: 15px; font-weight: 500;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta { margin-left: 16px; }
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      cursor: pointer; padding: 4px;
+    }
+    .hamburger span {
+      display: block; width: 24px; height: 2px;
+      background: var(--cream); border-radius: 2px;
+      transition: all .3s;
+    }
+
+    /* ---- HERO ---- */
+    #hero {
+      min-height: 100vh;
+      background: linear-gradient(160deg, var(--navy) 0%, var(--navy-mid) 50%, #0d1b3e 100%);
+      display: flex; align-items: center;
+      position: relative; overflow: hidden;
+      padding: 120px 0 80px;
+    }
+    .hero-bg-notes {
+      position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+    }
+    .hero-bg-notes svg {
+      position: absolute; opacity: .06;
+    }
+    .hero-staff {
+      position: absolute; left: 0; right: 0;
+      opacity: .04;
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      max-width: 720px;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(201,168,76,.15); border: 1px solid rgba(201,168,76,.3);
+      border-radius: 100px; padding: 6px 16px;
+      color: var(--gold); font-size: 13px; font-weight: 500;
+      margin-bottom: 28px;
+    }
+    .hero-badge::before { content: '♪'; font-size: 16px; }
+    h1 {
+      font-size: clamp(36px, 6vw, 72px);
+      line-height: 1.1;
+      color: var(--cream);
+      margin-bottom: 24px;
+    }
+    h1 em {
+      font-style: normal;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-sub {
+      font-size: 18px; color: rgba(248,245,240,.75);
+      line-height: 1.7; margin-bottom: 40px;
+      max-width: 580px;
+    }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 60px; }
+    .hero-stats {
+      display: flex; flex-wrap: wrap; gap: 40px;
+      border-top: 1px solid rgba(248,245,240,.1);
+      padding-top: 36px;
+    }
+    .stat-item {}
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 36px; font-weight: 700;
+      color: var(--gold);
+    }
+    .stat-label { font-size: 13px; color: rgba(248,245,240,.6); margin-top: 2px; }
+    .hero-visual {
+      position: absolute; right: -40px; bottom: 0; top: 80px;
+      width: 45%; display: flex; align-items: center; justify-content: center;
+      pointer-events: none;
+    }
+
+    /* ---- POUR QUI ---- */
+    #pour-qui {
+      padding: 100px 0;
+      background: var(--cream);
+    }
+    .pour-qui-header { text-align: center; margin-bottom: 60px; }
+    .pour-qui-header .section-sub { margin: 16px auto 0; }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+    }
+    .card {
+      background: var(--white);
+      border: 1px solid rgba(26,26,46,.08);
+      border-radius: 8px;
+      padding: 36px 32px;
+      transition: transform .3s, box-shadow .3s;
+      position: relative; overflow: hidden;
+    }
+    .card::after {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      transform: scaleX(0); transform-origin: left;
+      transition: transform .3s ease;
+    }
+    .card:hover { transform: translateY(-6px); box-shadow: 0 20px 48px rgba(26,26,46,.12); }
+    .card:hover::after { transform: scaleX(1); }
+    .card-icon {
+      width: 56px; height: 56px;
+      background: linear-gradient(135deg, rgba(201,168,76,.15), rgba(201,168,76,.05));
+      border: 1px solid rgba(201,168,76,.25);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 24px;
+    }
+    .card-icon svg { width: 28px; height: 28px; }
+    .card h3 {
+      font-size: 22px; margin-bottom: 14px; color: var(--navy);
+    }
+    .card p { font-size: 15px; color: var(--text-mid); line-height: 1.7; }
+    .card-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+    .tag {
+      font-size: 12px; font-weight: 500;
+      background: var(--cream); color: var(--text-mid);
+      border: 1px solid var(--cream-dark);
+      padding: 4px 12px; border-radius: 100px;
+    }
+
+    /* ---- PROCESSUS ---- */
+    #processus {
+      padding: 100px 0;
+      background: var(--navy);
+      position: relative; overflow: hidden;
+    }
+    .processus-header { text-align: center; margin-bottom: 70px; }
+    .processus-header .section-sub { margin: 16px auto 0; }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0;
+      position: relative;
+    }
+    .steps-grid::before {
+      content: '';
+      position: absolute; top: 36px; left: 10%; right: 10%; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: .3;
+    }
+    .step {
+      padding: 24px 32px;
+      text-align: center;
+      position: relative;
+    }
+    .step-num {
+      width: 72px; height: 72px;
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 24px;
+      font-family: 'Playfair Display', serif;
+      font-size: 28px; font-weight: 700;
+      color: var(--navy);
+      box-shadow: 0 0 0 8px rgba(201,168,76,.1);
+    }
+    .step h3 { font-size: 19px; color: var(--cream); margin-bottom: 12px; }
+    .step p { font-size: 14px; color: rgba(248,245,240,.6); line-height: 1.7; }
+
+    /* ---- RÉPERTOIRE ---- */
+    #repertoire {
+      padding: 100px 0;
+      background: var(--cream);
+    }
+    .repertoire-header { margin-bottom: 56px; }
+    .repertoire-tabs {
+      display: flex; flex-wrap: wrap; gap: 10px;
+      margin-bottom: 40px;
+    }
+    .tab-btn {
+      padding: 8px 20px; border-radius: 100px;
+      border: 1px solid rgba(26,26,46,.15);
+      background: transparent; cursor: pointer;
+      font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500;
+      color: var(--text-mid);
+      transition: all .2s;
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--navy); color: var(--gold); border-color: var(--navy);
+    }
+    .repertoire-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .rep-card {
+      background: var(--white);
+      border: 1px solid rgba(26,26,46,.08);
+      border-radius: 8px; padding: 24px;
+      transition: transform .25s, box-shadow .25s;
+    }
+    .rep-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(26,26,46,.1); }
+    .rep-cat {
+      font-size: 11px; font-weight: 600; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--bordeaux);
+      margin-bottom: 10px;
+    }
+    .rep-card h4 { font-size: 17px; color: var(--navy); margin-bottom: 6px; }
+    .rep-card p { font-size: 13px; color: var(--text-light); }
+    .rep-detail {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 12px; color: var(--text-light);
+      margin-top: 14px; padding-top: 14px;
+      border-top: 1px solid var(--cream-dark);
+    }
+    .rep-detail svg { width: 14px; height: 14px; opacity: .5; }
+
+    /* ---- AVANTAGES ---- */
+    #avantages {
+      padding: 100px 0;
+      background: linear-gradient(135deg, var(--navy-mid) 0%, var(--navy) 100%);
+    }
+    .avantages-inner {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 80px; align-items: center;
+    }
+    .avantages-left .section-sub { margin-top: 16px; }
+    .avantages-list { margin-top: 40px; display: flex; flex-direction: column; gap: 20px; }
+    .avantage-item {
+      display: flex; gap: 16px; align-items: flex-start;
+    }
+    .avantage-icon {
+      flex-shrink: 0;
+      width: 40px; height: 40px;
+      background: rgba(201,168,76,.15);
+      border: 1px solid rgba(201,168,76,.25);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold);
+      font-size: 18px;
+    }
+    .avantage-text h4 { font-size: 16px; color: var(--cream); margin-bottom: 4px; }
+    .avantage-text p { font-size: 14px; color: rgba(248,245,240,.6); line-height: 1.6; }
+    .avantages-right {
+      display: flex; flex-direction: column; gap: 20px;
+    }
+    .avantage-big-card {
+      background: rgba(248,245,240,.05);
+      border: 1px solid rgba(248,245,240,.1);
+      border-radius: 12px; padding: 32px;
+    }
+    .avantage-big-card .big-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 56px; font-weight: 700;
+      color: var(--gold); line-height: 1;
+      margin-bottom: 8px;
+    }
+    .avantage-big-card p { font-size: 15px; color: rgba(248,245,240,.7); line-height: 1.6; }
+    .avantage-big-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .avantage-small-card {
+      background: rgba(248,245,240,.05);
+      border: 1px solid rgba(248,245,240,.1);
+      border-radius: 12px; padding: 24px;
+    }
+    .avantage-small-card .small-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 36px; color: var(--gold); font-weight: 700;
+    }
+    .avantage-small-card p { font-size: 13px; color: rgba(248,245,240,.6); margin-top: 4px; }
+
+    /* ---- CONTACT ---- */
+    #contact {
+      padding: 100px 0;
+      background: var(--cream);
+    }
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 80px; align-items: start;
+    }
+    .contact-left .section-sub { margin-top: 16px; }
+    .contact-info { margin-top: 40px; display: flex; flex-direction: column; gap: 20px; }
+    .contact-info-item {
+      display: flex; gap: 14px; align-items: center;
+    }
+    .contact-info-icon {
+      width: 44px; height: 44px; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--navy); font-size: 18px;
+    }
+    .contact-info-text strong { display: block; font-size: 15px; color: var(--navy); }
+    .contact-info-text span { font-size: 14px; color: var(--text-mid); }
+    .contact-form {
+      background: var(--white);
+      border: 1px solid rgba(26,26,46,.08);
+      border-radius: 12px; padding: 40px;
+    }
+    .form-title {
+      font-size: 22px; margin-bottom: 28px; color: var(--navy);
+    }
+    .form-group { margin-bottom: 20px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    label {
+      display: block; font-size: 13px; font-weight: 600;
+      color: var(--text-mid); margin-bottom: 6px;
+      text-transform: uppercase; letter-spacing: 0.5px;
+    }
+    input, select, textarea {
+      width: 100%; padding: 13px 16px;
+      border: 1.5px solid rgba(26,26,46,.15);
+      border-radius: 6px;
+      font-family: 'DM Sans', sans-serif; font-size: 15px;
+      color: var(--text-dark); background: var(--cream);
+      transition: border-color .2s;
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--gold);
+      background: var(--white);
+    }
+    textarea { resize: vertical; min-height: 120px; }
+    .form-submit {
+      width: 100%; justify-content: center;
+      padding: 16px;
+      font-size: 16px;
+      margin-top: 8px;
+    }
+
+    /* ---- FOOTER ---- */
+    footer {
+      background: var(--navy);
+      padding: 60px 0 30px;
+    }
+    .footer-top {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px; padding-bottom: 48px;
+      border-bottom: 1px solid rgba(248,245,240,.08);
+    }
+    .footer-brand .logo { margin-bottom: 16px; }
+    .footer-brand p { font-size: 14px; color: rgba(248,245,240,.5); line-height: 1.7; max-width: 280px; }
+    .footer-col h5 {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px; font-weight: 600;
+      letter-spacing: 2px; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 18px;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul li a {
+      font-size: 14px; color: rgba(248,245,240,.55);
+      transition: color .2s;
+    }
+    .footer-col ul li a:hover { color: var(--gold); }
+    .footer-bottom {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 12px;
+      padding-top: 28px;
+      font-size: 13px; color: rgba(248,245,240,.35);
+    }
+    .footer-bottom .note-deco { color: var(--gold); opacity: .5; font-size: 18px; }
+
+    /* ---- SCROLL REVEAL ---- */
+    .reveal {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+    .reveal-delay-1 { transition-delay: .1s; }
+    .reveal-delay-2 { transition-delay: .2s; }
+    .reveal-delay-3 { transition-delay: .3s; }
+
+    /* ---- RÉALISATIONS ---- */
+    #realisations {
+      padding: 100px 0;
+      background: var(--cream-dark);
+    }
+    .realisations-header { margin-bottom: 52px; }
+    .scores-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .score-card {
+      background: var(--white);
+      border: 1px solid rgba(26,40,85,.08);
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform .3s, box-shadow .3s;
+    }
+    .score-card:hover { transform: translateY(-5px); box-shadow: 0 16px 40px rgba(26,40,85,.14); }
+    .score-img-wrap {
+      position: relative; overflow: hidden;
+      aspect-ratio: 4/3;
+      background: #f0ece4;
+    }
+    .score-img-wrap img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: top left;
+      transition: transform .4s ease;
+      display: block;
+    }
+    .score-card:hover .score-img-wrap img { transform: scale(1.04); }
+    .score-overlay {
+      position: absolute; inset: 0;
+      background: rgba(26,40,85,.45);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; transition: opacity .3s;
+    }
+    .score-card:hover .score-overlay { opacity: 1; }
+    .score-info { padding: 20px 22px; }
+    .score-tag {
+      font-size: 11px; font-weight: 600; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--bordeaux);
+      margin-bottom: 8px;
+    }
+    .score-info h4 { font-size: 18px; color: var(--navy); margin-bottom: 4px; }
+    .score-info p { font-size: 13px; color: var(--text-mid); margin-bottom: 10px; }
+    .score-voices {
+      display: block; font-size: 12px; color: var(--text-light);
+      padding-top: 10px; border-top: 1px solid var(--cream-dark);
+    }
+    .realisations-note {
+      text-align: center; margin-top: 44px;
+      font-size: 14px; color: var(--text-mid);
+      background: var(--white);
+      border: 1px solid rgba(26,40,85,.08);
+      border-radius: 8px; padding: 16px 24px;
+      max-width: 580px; margin-left: auto; margin-right: auto;
+    }
+    /* placeholder quand image absente */
+    .score-img-wrap img:not([src]), .score-img-wrap img[src=""] {
+      visibility: hidden;
+    }
+    .score-img-wrap::before {
+      content: '𝄞';
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 64px; color: rgba(26,40,85,.12);
+      z-index: 0;
+    }
+    .score-img-wrap img { position: relative; z-index: 1; }
+
+    /* ---- VIDÉOS ---- */
+    #videos {
+      padding: 100px 0;
+      background: var(--navy);
+    }
+    .videos-header { margin-bottom: 52px; }
+    .videos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(500px, 1fr));
+      gap: 28px;
+    }
+    @media (max-width: 560px) {
+      .videos-grid { grid-template-columns: 1fr; }
+    }
+    .video-card {
+      background: rgba(248,245,240,.04);
+      border: 1px solid rgba(248,245,240,.1);
+      border-radius: 10px;
+      overflow: hidden;
+      transition: transform .3s, box-shadow .3s;
+    }
+    .video-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 48px rgba(0,0,0,.4);
+    }
+    .video-wrap {
+      position: relative;
+      background: #000;
+    }
+    .video-wrap video {
+      width: 100%;
+      display: block;
+      max-height: 320px;
+      object-fit: cover;
+    }
+    .video-info { padding: 18px 22px 22px; }
+    .video-tag {
+      font-size: 11px; font-weight: 600; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--gold);
+      margin-bottom: 6px;
+    }
+    .video-info h4 { font-size: 18px; color: var(--cream); margin-bottom: 4px; }
+    .video-info p { font-size: 13px; color: rgba(248,245,240,.5); }
+
+    /* ---- LIGHTBOX ---- */
+    .lightbox {
+      display: none; position: fixed; inset: 0; z-index: 999;
+      background: rgba(10,12,30,.92);
+      align-items: center; justify-content: center;
+      padding: 20px;
+    }
+    .lightbox.open { display: flex; }
+    .lb-inner {
+      max-width: 90vw; max-height: 90vh;
+      display: flex; flex-direction: column; align-items: center; gap: 14px;
+    }
+    .lb-inner img {
+      max-width: 100%; max-height: 80vh;
+      border-radius: 6px;
+      box-shadow: 0 24px 80px rgba(0,0,0,.6);
+    }
+    .lb-caption {
+      color: rgba(248,245,240,.8); font-size: 15px; text-align: center;
+    }
+    .lb-close {
+      position: fixed; top: 20px; right: 24px;
+      background: none; border: none; color: white;
+      font-size: 28px; cursor: pointer; z-index: 1000;
+      opacity: .7; transition: opacity .2s;
+    }
+    .lb-close:hover { opacity: 1; }
+    .lb-prev, .lb-next {
+      position: fixed; top: 50%; transform: translateY(-50%);
+      background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2);
+      border-radius: 50%; width: 48px; height: 48px;
+      color: white; font-size: 24px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background .2s; z-index: 1000;
+    }
+    .lb-prev { left: 16px; }
+    .lb-next { right: 16px; }
+    .lb-prev:hover, .lb-next:hover { background: rgba(255,255,255,.2); }
+
+    /* ---- RESPONSIVE ---- */
+    @media (max-width: 900px) {
+      .avantages-inner { grid-template-columns: 1fr; gap: 48px; }
+      .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      .hero-visual { display: none; }
+    }
+    @media (max-width: 680px) {
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      .steps-grid::before { display: none; }
+      .footer-top { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .avantage-big-cards { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .hero-stats { gap: 24px; }
+      .step { padding: 24px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ======== NAVBAR ======== -->
+<nav id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#hero" class="logo">
+        <img src="assets/logo.png" alt="Cadence Libre" class="logo-svg" />
+      </a>
+      <ul class="nav-links">
+        <li><a href="#pour-qui">Services</a></li>
+        <li><a href="#repertoire">Répertoire</a></li>
+        <li><a href="#realisations">Partitions</a></li>
+        <li><a href="#videos">Vidéos</a></li>
+        <li><a href="#processus">Processus</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a href="#contact" class="btn btn-gold nav-cta">Demander un arrangement</a>
+      <div class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ======== HERO ======== -->
+<section id="hero">
+  <!-- Background decorative notes -->
+  <div class="hero-bg-notes">
+    <svg viewBox="0 0 200 300" style="width:180px;top:10%;right:8%;">
+      <text y="80" font-size="120" fill="white">♩</text>
+      <text y="200" font-size="80" fill="white">♪</text>
+    </svg>
+    <svg viewBox="0 0 200 200" style="width:120px;bottom:15%;left:5%;">
+      <text y="120" font-size="120" fill="white">♫</text>
+    </svg>
+    <svg viewBox="0 0 400 100" style="width:400px;top:25%;left:50%;transform:translateX(-50%);">
+      <text y="60" font-size="80" fill="white">𝄞</text>
+    </svg>
+    <!-- Staff lines -->
+    <svg class="hero-staff" viewBox="0 0 1440 200" style="top:40%;" preserveAspectRatio="none">
+      <line x1="0" y1="20" x2="1440" y2="20" stroke="white" stroke-width="1"/>
+      <line x1="0" y1="50" x2="1440" y2="50" stroke="white" stroke-width="1"/>
+      <line x1="0" y1="80" x2="1440" y2="80" stroke="white" stroke-width="1"/>
+      <line x1="0" y1="110" x2="1440" y2="110" stroke="white" stroke-width="1"/>
+      <line x1="0" y1="140" x2="1440" y2="140" stroke="white" stroke-width="1"/>
+    </svg>
+  </div>
+
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge">Cadence Libre · Arrangements sur mesure</div>
+      <h1>Votre musique,<br /><em>magnifiée</em> pour les vents</h1>
+      <p class="hero-sub">
+        Du quatuor à vent intime à l'orchestre à géométrie variable, je crée des arrangements sur mesure pour harmonie, banda, quintette et ensembles d'élèves — adaptés à chaque formation, de l'école de musique à diverses formations musicales.
+      </p>
+      <div class="hero-ctas">
+        <a href="#contact" class="btn btn-gold">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          Demander un arrangement
+        </a>
+        <a href="#repertoire" class="btn btn-outline">Voir le répertoire →</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-num">150+</div>
+          <div class="stat-label">Arrangements réalisés pour diverses formations</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">4–8</div>
+          <div class="stat-label">Ensembles divers (20–30 musiciens)</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">Sur mesure</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== POUR QUI ======== -->
+<section id="pour-qui">
+  <div class="container">
+    <div class="pour-qui-header">
+      <span class="section-label">Services</span>
+      <h2 class="section-title">Pour quel ensemble travaillez-vous ?</h2>
+      <p class="section-sub">Chaque arrangement est pensé pour les spécificités de votre formation — quatuor à vent, quintette, harmonie, banda ou ensemble flexible — les niveaux de vos musiciens et le contexte du concert.</p>
+    </div>
+    <div class="cards-grid">
+      <!-- Card 1 -->
+      <div class="card reveal">
+        <div class="card-icon">
+          <!-- Flute SVG icon -->
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M5 20 Q10 16 15 20 Q20 24 25 20 Q30 16 35 20" stroke="#c9a84c" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="12" cy="20" r="2" fill="#c9a84c"/>
+            <circle cx="20" cy="20" r="2" fill="#c9a84c"/>
+            <circle cx="28" cy="20" r="2" fill="#c9a84c"/>
+          </svg>
+        </div>
+        <h3>Du quatuor à des petits ensembles</h3>
+        <p>Arrangements soigneusement équilibrés pour 2 à 8 musiciens — quatuor à vent, quintette, musique de chambre. Chaque voix est travaillée pour offrir intérêt musical et plaisir de jeu, quel que soit l'instrument combiné.</p>
+        <div class="card-tags">
+          <span class="tag">Quatuor à vent</span>
+          <span class="tag">Quintette</span>
+          <span class="tag">Musique de chambre</span>
+        </div>
+      </div>
+      <!-- Card 2 -->
+      <div class="card reveal reveal-delay-1">
+        <div class="card-icon">
+          <!-- Orchestra icon -->
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="28" width="4" height="8" rx="1" fill="#c9a84c"/>
+            <rect x="11" y="22" width="4" height="14" rx="1" fill="#c9a84c"/>
+            <rect x="18" y="16" width="4" height="20" rx="1" fill="#c9a84c"/>
+            <rect x="25" y="22" width="4" height="14" rx="1" fill="#c9a84c"/>
+            <rect x="32" y="28" width="4" height="8" rx="1" fill="#c9a84c"/>
+            <path d="M4 28 Q20 12 36 28" stroke="#c9a84c" stroke-width="1.5" stroke-dasharray="3 2" fill="none"/>
+          </svg>
+        </div>
+        <h3>Harmonie, banda & orchestre à géométrie variable</h3>
+        <p>Votre formation change d'un concert à l'autre ? Je crée des arrangements pour ensemble flexible — harmonie, banda, orchestre à géométrie variable — qui fonctionnent avec des effectifs fluctuants grâce aux doublures et voix optionnelles.</p>
+        <div class="card-tags">
+          <span class="tag">Harmonie & banda</span>
+          <span class="tag">Ensemble flexible</span>
+          <span class="tag">Voix optionnelles</span>
+        </div>
+      </div>
+      <!-- Card 3 -->
+      <div class="card reveal reveal-delay-2">
+        <div class="card-icon">
+          <!-- Students icon -->
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="14" cy="12" r="5" stroke="#c9a84c" stroke-width="2"/>
+            <circle cx="26" cy="12" r="5" stroke="#c9a84c" stroke-width="2"/>
+            <path d="M6 32c0-4.4 3.6-8 8-8h12c4.4 0 8 3.6 8 8" stroke="#c9a84c" stroke-width="2" stroke-linecap="round"/>
+            <path d="M20 20v-4M17 18l3-2 3 2" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3>École de musique & conservatoire</h3>
+        <p>Des arrangements pédagogiques conçus pour les ensembles d'élèves de l'école de musique ou du conservatoire : tessiture adaptée, difficultés progressives, moments solistes valorisants pour chaque niveau.</p>
+        <div class="card-tags">
+          <span class="tag">Arrangement pédagogique</span>
+          <span class="tag">Conservatoire</span>
+          <span class="tag">École de musique</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== PROCESSUS ======== -->
+<section id="processus">
+  <div class="container">
+    <div class="processus-header">
+      <span class="section-label" style="color:var(--gold)">Comment ça marche</span>
+      <h2 class="section-title light">De la commande à la partition</h2>
+      <p class="section-sub light" style="margin:16px auto 0">Un processus simple et transparent pour que vous receviez exactement l'arrangement dont vous avez besoin, dans les délais convenus.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step reveal">
+        <div class="step-num">1</div>
+        <h3>Votre demande</h3>
+        <p>Décrivez votre ensemble (harmonie, banda, quatuor à vent, quintette, école de musique, conservatoire…), le morceau souhaité, le niveau des musiciens et le contexte. Remplissez le formulaire ou écrivez-moi directement.</p>
+      </div>
+      <div class="step reveal reveal-delay-1">
+        <div class="step-num">2</div>
+        <h3>Devis & validation</h3>
+        <p>Je vous réponds sous 48 h avec un devis personnalisé. On discute ensemble des choix d'orchestration et des éventuelles adaptations pédagogiques.</p>
+      </div>
+      <div class="step reveal reveal-delay-2">
+        <div class="step-num">3</div>
+        <h3>Création</h3>
+        <p>Je rédige l'arrangement en intégrant vos retours.</p>
+      </div>
+      <div class="step reveal reveal-delay-3">
+        <div class="step-num">4</div>
+        <h3>Livraison</h3>
+        <p>Partitions individuelles + conducteur au format PDF, prêts à imprimer et à jouer. Révisions mineures incluses.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== RÉPERTOIRE ======== -->
+<section id="repertoire">
+  <div class="container">
+    <div class="repertoire-header">
+      <span class="section-label">Répertoire</span>
+      <h2 class="section-title">Exemples d'arrangements réalisés</h2>
+      <p class="section-sub" style="margin-top:14px">Du classique à la pop — arrangés pour quatuor à vent, quintette, harmonie, banda ou ensemble flexible. Les œuvres récentes sont disponibles sur demande.</p>
+    </div>
+    <div class="repertoire-tabs">
+      <button class="tab-btn active" data-cat="all">Tout</button>
+      <button class="tab-btn" data-cat="classique">Musique classique</button>
+      <button class="tab-btn" data-cat="pop">Pop / Rock</button>
+      <button class="tab-btn" data-cat="cinema">Cinéma</button>
+      <button class="tab-btn" data-cat="jazz">Jazz & Variétés</button>
+    </div>
+    <div class="repertoire-grid" id="rep-grid">
+      <!-- Classique -->
+      <div class="rep-card reveal" data-cat="classique">
+        <div class="rep-cat">Musique classique</div>
+        <h4>Le Beau Danube Bleu — J. Strauss</h4>
+        <p>Transcription pour diverses formations</p>
+        <div class="rep-detail">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          5 à 8 voix · Niveau avancé
+        </div>
+      </div>
+      <div class="rep-card reveal reveal-delay-1" data-cat="classique">
+        <div class="rep-cat">Musique classique</div>
+        <h4>Farandole extraite de "L'Arlésienne" — G. Bizet</h4>
+        <p>Arrangement pour ensemble à géométrie variable (6 à 14 musiciens)</p>
+        <div class="rep-detail">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          6–14 voix · Niveau intermédiaire
+        </div>
+      </div>
+      <div class="rep-card reveal reveal-delay-2" data-cat="classique">
+        <div class="rep-cat">Musique classique</div>
+        <h4>Gymnopédie n°1 — E. Satie</h4>
+        <p>Version pour quatuor ou quintette</p>
+        <div class="rep-detail">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          4–5 voix · Niveau facile
+        </div>
+      </div>
+      <!-- Pop/Rock -->
+      <div class="rep-card reveal" data-cat="pop">
+        <div class="rep-cat">Pop / Rock</div>
+        <h4>Goodbye Stranger — Supertramp</h4>
+        <p>Arrangement pour ensemble à vent</p>
+        <div class="rep-detail">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          6 voix · Niveau intermédiaire
+        </div>
+      </div>
+      <div class="rep-card reveal reveal-delay-1" data-cat="pop">
+        <div class="rep-cat">Pop / Rock</div>
+        <h4>Meilleures chansons de … (sur demande)</h4>
+        <p>Medleys d'artistes actuels pour ensemble d'élèves</p>
+        <div class="rep-detail">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          4–8 voix · Niveau adapté
+        </div>
+      </div>
+      <!-- Cinéma -->
+      <div class="rep-card reveal reveal-delay-1" data-cat="pop">
+        <div class="rep-cat">Pop / Rock</div>
+        <h4>Dance the Night — Dua Lipa</h4>
+        <p>Arrangement à 5 parties plus percussions</p>
+        <div class="rep-detail">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          5 voix · Niveau intermédiaire
+        </div>
+      </div>
+      <!-- Jazz -->
+      <div class="rep-card reveal" data-cat="jazz">
+        <div class="rep-cat">Jazz & Variétés</div>
+        <h4>Mégalovania — Toby Fox</h4>
+        <p>100ème piste de la bande son d'Undertale — combat final contre Sans (Route Génocide). Arrangement pour ensemble à vent.</p>
+        <div class="rep-detail">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          5 voix · Niveau intermédiaire+
+        </div>
+      </div>
+      <div class="rep-card reveal reveal-delay-1" data-cat="jazz">
+        <div class="rep-cat">Jazz & Variétés</div>
+        <h4>Chansons françaises classiques</h4>
+        <p>Brel, Piaf, Brassens — pour ensemble pédagogique</p>
+        <div class="rep-detail">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          4–6 voix · Niveau débutant+
+        </div>
+      </div>
+    </div>
+    <p style="text-align:center;margin-top:40px;color:var(--text-mid);font-size:15px;">
+      Vous ne trouvez pas ce que vous cherchez ? <a href="#contact" style="color:var(--bordeaux);font-weight:600;border-bottom:1px solid currentColor;">Demandez-moi directement →</a>
+    </p>
+  </div>
+</section>
+
+<!-- ======== RÉALISATIONS ======== -->
+<section id="realisations">
+  <div class="container">
+    <div class="realisations-header">
+      <span class="section-label">Réalisations concrètes</span>
+      <h2 class="section-title">Extraits de partitions réelles</h2>
+      <p class="section-sub" style="margin-top:14px;">
+        Voici quelques conducteurs d'arrangements réalisés pour la <strong>Band'As de Pernay (37)</strong> — ensemble à géométrie variable alliant bois, cuivres, basse et batterie. Chaque arrangement est pensé pour sonner avec l'effectif exact du jour.
+      </p>
+    </div>
+
+    <div class="scores-grid">
+      <!-- Score 1 -->
+      <div class="score-card" onclick="openLightbox(0)">
+        <div class="score-img-wrap">
+          <img src="assets/partitions/vie-procuration.png" alt="La vie par Procuration – J.J. Goldman, arrangement Stéphane Réthoré" loading="lazy" />
+          <div class="score-overlay">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/><path d="M11 8v6M8 11h6"/></svg>
+          </div>
+        </div>
+        <div class="score-info">
+          <div class="score-tag">Pop française</div>
+          <h4>La vie par Procuration</h4>
+          <p>J. J. Goldman · Arrangement Stéphane Réthoré</p>
+          <span class="score-voices">P1 Bois · P2 Trompette · P3–4 Acc · P5 Basse · Batterie</span>
+        </div>
+      </div>
+
+      <!-- Score 2 -->
+      <div class="score-card" onclick="openLightbox(1)">
+        <div class="score-img-wrap">
+          <img src="assets/partitions/fate-ophelia.png" alt="The Fate of Ophelia – arrangement Stéphane Réthoré" loading="lazy" />
+          <div class="score-overlay">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/><path d="M11 8v6M8 11h6"/></svg>
+          </div>
+        </div>
+        <div class="score-info">
+          <div class="score-tag">Musique de film</div>
+          <h4>The Fate of Ophelia</h4>
+          <p>Arrangement Stéphane Réthoré</p>
+          <span class="score-voices">P.1 à P.4 · Basse · Batterie · Accessoires</span>
+        </div>
+      </div>
+
+      <!-- Score 3 -->
+      <div class="score-card" onclick="openLightbox(2)">
+        <div class="score-img-wrap">
+          <img src="assets/partitions/yeah.png" alt="Yeah! – arrangement Stéphane Réthoré" loading="lazy" />
+          <div class="score-overlay">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/><path d="M11 8v6M8 11h6"/></svg>
+          </div>
+        </div>
+        <div class="score-info">
+          <div class="score-tag">Pop / Variétés</div>
+          <h4>Yeah!</h4>
+          <p>Arrangement Stéphane Réthoré</p>
+          <span class="score-voices">Vx1–3 · Basse · Batterie · Guitare</span>
+        </div>
+      </div>
+
+      <!-- Score 4 -->
+      <div class="score-card" onclick="openLightbox(3)">
+        <div class="score-img-wrap">
+          <img src="assets/partitions/apt.png" alt="APT – arrangement Stéphane Réthoré" loading="lazy" />
+          <div class="score-overlay">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/><path d="M11 8v6M8 11h6"/></svg>
+          </div>
+        </div>
+        <div class="score-info">
+          <div class="score-tag">Pop récente</div>
+          <h4>APT</h4>
+          <p>Arrangement Stéphane Réthoré</p>
+          <span class="score-voices">P1 Bois · P2 Trompette · P3–4 Acc · P5 Basse · Batterie</span>
+        </div>
+      </div>
+    </div>
+
+    <p class="realisations-note">
+      ♩ Ces arrangements sont réalisés avec le logiciel <strong>Finale</strong>.
+    </p>
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div id="lightbox" class="lightbox" onclick="closeLightbox()">
+  <button class="lb-close" onclick="closeLightbox()">✕</button>
+  <button class="lb-prev" onclick="event.stopPropagation();moveLightbox(-1)">‹</button>
+  <button class="lb-next" onclick="event.stopPropagation();moveLightbox(1)">›</button>
+  <div class="lb-inner" onclick="event.stopPropagation()">
+    <img id="lb-img" src="" alt="" />
+    <div id="lb-caption" class="lb-caption"></div>
+  </div>
+</div>
+
+<!-- ======== VIDÉOS ======== -->
+<section id="videos">
+  <div class="container">
+    <div class="videos-header">
+      <span class="section-label">En concert</span>
+      <h2 class="section-title light">La Band'As de Pernay (37) en action</h2>
+      <p class="section-sub light" style="margin-top:14px;">
+        Extraits filmés lors du concert du 28 Mars 2026 de la Band'As de Pernay — ensemble à géométrie variable pour lequel ces arrangements ont été créés sur mesure.
+      </p>
+    </div>
+    <div class="videos-grid">
+
+      <div class="video-card">
+        <div class="video-wrap">
+          <video controls preload="metadata" poster="">
+            <source src="assets/videos/emilie.mp4" type="video/mp4" />
+            Votre navigateur ne supporte pas la lecture vidéo.
+          </video>
+        </div>
+        <div class="video-info">
+          <div class="video-tag">Variétés françaises</div>
+          <h4>Dans les Yeux d'Émilie</h4>
+          <p>Arrangement Stéphane Réthoré · Band'As de Pernay</p>
+        </div>
+      </div>
+
+      <div class="video-card">
+        <div class="video-wrap">
+          <video controls preload="metadata">
+            <source src="assets/videos/fate-ophelia.mp4" type="video/mp4" />
+            Votre navigateur ne supporte pas la lecture vidéo.
+          </video>
+        </div>
+        <div class="video-info">
+          <div class="video-tag">Musique de film</div>
+          <h4>The Fate of Ophelia</h4>
+          <p>Arrangement Stéphane Réthoré · Band'As de Pernay</p>
+        </div>
+      </div>
+
+      <div class="video-card">
+        <div class="video-wrap">
+          <video controls preload="metadata">
+            <source src="assets/videos/hot-stuff.mp4" type="video/mp4" />
+            Votre navigateur ne supporte pas la lecture vidéo.
+          </video>
+        </div>
+        <div class="video-info">
+          <div class="video-tag">Funk / Disco</div>
+          <h4>Hot Stuff</h4>
+          <p>Arrangement Stéphane Réthoré · Band'As de Pernay</p>
+        </div>
+      </div>
+
+      <div class="video-card">
+        <div class="video-wrap">
+          <video controls preload="metadata">
+            <source src="assets/videos/apt.mov" type="video/mp4" />
+            Votre navigateur ne supporte pas la lecture vidéo.
+          </video>
+        </div>
+        <div class="video-info">
+          <div class="video-tag">Pop récente</div>
+          <h4>APT</h4>
+          <p>Arrangement Stéphane Réthoré · Band'As de Pernay</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ======== AVANTAGES ======== -->
+<section id="avantages">
+  <div class="container">
+    <div class="avantages-inner">
+      <div class="avantages-left">
+        <span class="section-label">Pourquoi me choisir</span>
+        <h2 class="section-title light">Un arrangeur qui<br />connaît les vents de l'intérieur</h2>
+        <p class="section-sub light">Musicien de formation, arrangeur, directeur d'école de musique associative, professeur, je connais les possibilités de chaque instrument à vent. Que ce soit pour un arrangement pédagogique destiné à une école de musique ou un conservatoire, ou pour un ensemble flexible de type harmonie ou banda, chaque partition livrée est jouable, idiomatique et musicalement satisfaisante.</p>
+        <div class="avantages-list">
+          <div class="avantage-item">
+            <div class="avantage-icon">✎</div>
+            <div class="avantage-text">
+              <h4>Écriture idiomatique</h4>
+              <p>Tessiture respectée, doigtés confortables, phrasés naturels : vos musiciens jouent avec plaisir.</p>
+            </div>
+          </div>
+          <div class="avantage-item">
+            <div class="avantage-icon">⇄</div>
+            <div class="avantage-text">
+              <h4>Flexibilité d'effectif</h4>
+              <p>Doublures et voix optionnelles permettent d'adapter la partition sans la réécrire.</p>
+            </div>
+          </div>
+          <div class="avantage-item">
+            <div class="avantage-icon">♻</div>
+            <div class="avantage-text">
+              <h4>Révisions incluses</h4>
+              <p>Après la première lecture, je corrige les ajustements mineurs sans supplément.</p>
+            </div>
+          </div>
+          <div class="avantage-item">
+            <div class="avantage-icon">⚡</div>
+            <div class="avantage-text">
+              <h4>Délais respectés</h4>
+              <p>Je m'engage sur des délais réalistes et les tiens. Urgent ? Contactez-moi pour en discuter.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="avantages-right">
+        <div class="avantage-big-card">
+          <div class="big-num">150+</div>
+          <p>Arrangements prêts à être livrés à travers toute la France, de l'école de musique à l'orchestre d'harmonie ou la banda.</p>
+        </div>
+        <div class="avantage-big-cards">
+          <div class="avantage-small-card">
+            <div class="small-num">1 à 2</div>
+            <p>semaines de délai moyen (Si urgence, possibilité en 2 jours)</p>
+          </div>
+          <div class="avantage-small-card">
+            <div class="small-num">5★</div>
+            <p>retours des directeurs artistiques et enseignants</p>
+          </div>
+        </div>
+        <div class="avantage-big-card">
+          <div style="font-family:'Playfair Display',serif;font-size:18px;color:var(--gold);margin-bottom:12px;">"</div>
+          <p style="color:rgba(248,245,240,.8);font-style:italic;font-size:15px;line-height:1.7;">"Les partitions sont toujours impeccablement équilibrées. Les élèves adorent jouer ces arrangements parce qu'ils sonnent vraiment, même avec des niveaux hétérogènes."</p>
+          <p style="color:rgba(248,245,240,.45);font-size:13px;margin-top:12px;">— Directeur d'un orchestre junior (fin de Cycle 1)</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== CONTACT ======== -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-left">
+        <span class="section-label">Contact</span>
+        <h2 class="section-title">Parlons de votre projet</h2>
+        <p class="section-sub">Remplissez le formulaire avec le maximum d'informations sur votre ensemble et le morceau souhaité. Je vous réponds sous 48 heures avec un devis personnalisé et sans engagement.</p>
+        <div class="contact-info">
+          <div class="contact-info-item">
+            <div class="contact-info-icon">✉</div>
+            <div class="contact-info-text">
+              <strong>Par email</strong>
+              <span>cadencelibre37@gmail.com</span>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon">♪</div>
+            <div class="contact-info-text">
+              <strong>Répertoire récent</strong>
+              <span>Les morceaux récents (droits SACEM) sont disponibles sur simple demande. Si cela n'est pas possible, vous en serez informé très rapidement.</span>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon">⏱</div>
+            <div class="contact-info-text">
+              <strong>Délai de réponse</strong>
+              <span>Réponse garantie sous 48 h ouvrées</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form">
+        <h3 class="form-title">Demande d'arrangement</h3>
+        <form id="contact-form" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="prenom">Prénom</label>
+              <input type="text" id="prenom" placeholder="Marie" required />
+            </div>
+            <div class="form-group">
+              <label for="nom">Nom</label>
+              <input type="text" id="nom" placeholder="Dupont" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="marie.dupont@exemple.fr" required />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="telephone">Téléphone</label>
+              <input type="tel" id="telephone" placeholder="06 00 00 00 00" />
+            </div>
+            <div class="form-group">
+              <label for="structure">Nom de la structure</label>
+              <input type="text" id="structure" placeholder="École de musique, banda…" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="adresse">Adresse postale</label>
+            <input type="text" id="adresse" placeholder="Rue, code postal, ville" />
+          </div>
+          <div class="form-group">
+            <label for="ensemble">Type d'ensemble</label>
+            <select id="ensemble">
+              <option value="">Sélectionnez…</option>
+              <option>Quatuor / quintette</option>
+              <option>Harmonie / orchestre à vent</option>
+              <option>Banda</option>
+              <option>Ensemble d'élèves (conservatoire / école)</option>
+              <option>Ensemble de musique de chambre</option>
+              <option>Autre (préciser dans le message)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="morceau">Morceau souhaité</label>
+            <input type="text" id="morceau" placeholder="Titre + compositeur / artiste" required />
+          </div>
+          <div class="form-group">
+            <label for="message">Détails (nombre de musiciens, niveaux, délai…)</label>
+            <textarea id="message" placeholder="Ex : Ensemble de 8 élèves niveau 1er cycle, 2 flûtes, 2 clarinettes, 1 hautbois, 1 basson, 2 saxophones. Concert prévu fin juin."></textarea>
+          </div>
+          <button type="submit" class="btn btn-gold form-submit">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 2L11 13"/><path d="M22 2L15 22l-4-9-9-4 20-7z"/></svg>
+            Envoyer ma demande
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== FOOTER ======== -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#hero" class="logo">
+          <img src="assets/logo.png" alt="Cadence Libre" class="logo-svg" />
+        </a>
+        <p>Arrangements de partitions sur mesure pour ensembles à vent. Du quatuor à l'orchestre, du classique au pop-Rock.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Services</h5>
+        <ul>
+          <li><a href="#pour-qui">Petits ensembles</a></li>
+          <li><a href="#pour-qui">Orchestres variables</a></li>
+          <li><a href="#pour-qui">Ensembles d'élèves</a></li>
+          <li><a href="#processus">Comment ça marche</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Répertoire</h5>
+        <ul>
+          <li><a href="#repertoire">Musique classique</a></li>
+          <li><a href="#repertoire">Pop / Rock</a></li>
+          <li><a href="#repertoire">Cinéma</a></li>
+          <li><a href="#repertoire">Jazz & Variétés</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <ul>
+          <li><a href="#contact">Demander un devis</a></li>
+          <li><a href="mailto:cadencelibre37@gmail.com">cadencelibre37@gmail.com</a></li>
+          <li><a href="#avantages">À propos</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Cadence Libre · Stéphane Réthoré — Tous droits réservés</span>
+      <span class="note-deco">♩ ♪ ♫ ♬</span>
+      <span>Arrangements pour ensembles à vent · Indre-et-Loire (37)</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ======== SCRIPTS ======== -->
+<script>
+  // --- Navbar scroll ---
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // --- Scroll reveal ---
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // --- Repertoire tabs ---
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const repCards = document.querySelectorAll('.rep-card');
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      tabBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const cat = btn.dataset.cat;
+      repCards.forEach(card => {
+        if (cat === 'all' || card.dataset.cat === cat) {
+          card.style.display = '';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    });
+  });
+
+  // --- Form submit ---
+  document.getElementById('contact-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const btn = this.querySelector('.form-submit');
+    btn.textContent = '✓ Message envoyé !';
+    btn.style.background = 'linear-gradient(135deg, #4caf50, #66bb6a)';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 2L11 13"/><path d="M22 2L15 22l-4-9-9-4 20-7z"/></svg> Envoyer ma demande';
+      btn.style.background = '';
+      btn.disabled = false;
+      this.reset();
+    }, 3500);
+  });
+
+  // --- Hamburger (mobile) ---
+  document.getElementById('hamburger').addEventListener('click', function() {
+    const nav = document.querySelector('.nav-links');
+    if (nav) {
+      nav.style.display = nav.style.display === 'flex' ? 'none' : 'flex';
+    }
+  });
+
+  // --- Lightbox ---
+  const lbData = [
+    { src: 'assets/partitions/vie-procuration.png', caption: 'La vie par Procuration — J.J. Goldman · Arrangement Stéphane Réthoré' },
+    { src: 'assets/partitions/fate-ophelia.png',    caption: 'The Fate of Ophelia · Arrangement Stéphane Réthoré' },
+    { src: 'assets/partitions/yeah.png',            caption: 'Yeah! · Arrangement Stéphane Réthoré' },
+    { src: 'assets/partitions/apt.png',             caption: 'APT · Arrangement Stéphane Réthoré' },
+  ];
+  let lbIndex = 0;
+  const lightbox = document.getElementById('lightbox');
+  const lbImg    = document.getElementById('lb-img');
+  const lbCap    = document.getElementById('lb-caption');
+
+  function openLightbox(i) {
+    lbIndex = i;
+    lbImg.src = lbData[i].src;
+    lbImg.alt = lbData[i].caption;
+    lbCap.textContent = lbData[i].caption;
+    lightbox.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox() {
+    lightbox.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  function moveLightbox(dir) {
+    lbIndex = (lbIndex + dir + lbData.length) % lbData.length;
+    lbImg.src = lbData[lbIndex].src;
+    lbImg.alt = lbData[lbIndex].caption;
+    lbCap.textContent = lbData[lbIndex].caption;
+  }
+  document.addEventListener('keydown', e => {
+    if (!lightbox.classList.contains('open')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft')  moveLightbox(-1);
+    if (e.key === 'ArrowRight') moveLightbox(1);
+  });
+</script>
+</body>
+</html>
